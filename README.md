@@ -4,7 +4,7 @@ InvFlow is a full-stack web application designed for store owners to manage thei
 
 ---
 
-## 🚀 Tech Stack
+## Tech Stack
 
 ### Frontend
 - **Framework**: [React](https://react.dev/) ( [Vite](https://vite.dev/))
