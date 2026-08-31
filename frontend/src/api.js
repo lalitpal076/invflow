@@ -1,8 +1,6 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3005/api';
+const rawBaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:3005';
 
-/**
- * Universal native fetch wrapper with JSON handling and timeout
- */
+const API_BASE_URL = rawBaseUrl.endsWith('/api') ? rawBaseUrl : `${rawBaseUrl}/api`;
 async function request(endpoint, options = {}) {
   const url = `${API_BASE_URL}${endpoint}`;
   
