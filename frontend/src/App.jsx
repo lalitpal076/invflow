@@ -104,11 +104,6 @@ function AppContent() {
         <footer className="border-t border-slate-200 dark:border-slate-800/80 bg-white/60 dark:bg-slate-950/40 py-6 text-center text-xs text-slate-500 dark:text-slate-550 transition-colors">
           <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
             <p>InvFlow Inventory Hub &copy; 2026</p>
-            <p className="flex items-center gap-1.5">
-              <span>Frontend: React + React Router + Tailwind</span>
-              <span className="text-slate-400 dark:text-slate-600">•</span>
-              <span>Backend: Pure Node.js <code className="text-brand-600 dark:text-brand-400 font-semibold">http</code> module</span>
-            </p>
           </div>
         </footer>
       </div>
