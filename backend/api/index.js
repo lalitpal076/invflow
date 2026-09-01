@@ -18,6 +18,7 @@ module.exports = async (req, res) => {
 
   // 4. Route request to custom router
   try {
+    console.log(req.url);
     await handleRoutes(req, res);
   } catch (err) {
     console.error('Serverless Error:', err);
