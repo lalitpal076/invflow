@@ -86,7 +86,8 @@ const authController = {
       httpOnly: true,
       path: '/',
       maxAge: ttlSeconds,
-      sameSite: 'Lax'
+      sameSite: 'None',
+      secure: true
     });
 
     res.writeHead(200, {
