@@ -105,7 +105,7 @@ const authController = {
         }
         }));
   },
-  
+
 
   // 4. LOGOUT
   logout: async (req, res) => {
@@ -122,7 +122,9 @@ const authController = {
     const expiredCookie = cookie.serialize('sid', '', {
       httpOnly: true,
       path: '/',
-      maxAge: 0
+      maxAge: 0,
+      sameSite: 'None',
+      secure: true
     });
 
     res.writeHead(204, {'Set-Cookie': expiredCookie });
