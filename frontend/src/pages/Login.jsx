@@ -32,6 +32,27 @@ export default function Login() {
     }
   };
 
+    const handleGuestLogin = async (e) => {
+    e.preventDefault();
+    setError('');
+    
+    // if (!email.trim() || !password.trim()) {
+    //   setError('Please fill in all fields.');
+    //   return;
+    // }
+    const email="guest@gmail.com";
+    const password="123456"
+    setLoading(true);
+    try {
+      await login(email.trim(), password);
+      navigate('/');
+    } catch (err) {
+      setError(err.message || 'Failed to login. Please check credentials or backend connection.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="max-w-md mx-auto space-y-6 animate-fade-in py-8">
       <div className="bg-white dark:bg-slate-850/60 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm dark:shadow-2xl backdrop-blur-md transition-colors">
@@ -110,6 +131,10 @@ export default function Login() {
             >
               Sign Up
             </Link>
+          </p>
+          <p className="text-slate-600 dark:text-slate-400">
+            Or{' '}
+            <button onClick={handleGuestLogin} className="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Continue as Guest</button>
           </p>
         </div>
       </div>

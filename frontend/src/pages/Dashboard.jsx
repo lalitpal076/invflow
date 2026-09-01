@@ -108,11 +108,17 @@ export default function Dashboard() {
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
+
             <Link to="/login" className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold text-xs transition-all">
               Log In
             </Link>
             <Link to="/register" className="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-350 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-semibold text-xs border border-slate-300 dark:border-slate-700 transition-all">
               Sign Up
+            </Link>
+            <Link 
+              to="/login"
+              className="px-4 py-2 rounded-xl border border-dashed border-slate-400 text-slate-600 font-semibold text-xs hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">
+              Explore as Guest
             </Link>
           </div>
         </div>
