@@ -6,7 +6,7 @@ const {parseBody}=require('./utils/bodyParser.js')
 
 
 const server=http.createServer(async(req,res)=>{
-    setCorsHeaders(res);
+    setCorsHeaders(req,res);
     console.log(req.method,req.url);
     if (req.method === 'OPTIONS') {
     res.writeHead(204);// wirteHead(statuscode,status Message,headers)

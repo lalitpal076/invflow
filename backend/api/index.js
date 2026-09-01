@@ -7,7 +7,7 @@ module.exports = async (req, res) => {
   await connectDB();
 
   // 2. Set CORS headers
-  setCorsHeaders(res);
+  setCorsHeaders(req,res);
 
   // 3. Handle CORS preflight options request
   if (req.method === 'OPTIONS') {

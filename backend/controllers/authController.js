@@ -105,41 +105,7 @@ const authController = {
         }
         }));
   },
-
-  // 3. PROTECTED DASHBOARD
-  dashboard: async (req, res) => {
-    const cookies = cookie.parse(req.headers.cookie);
-    const sessionId = cookies.sid;
-
-    if (!sessionId) {
-      res.writeHead(302, { Location: '/login' });
-      return res.end();
-    }
-
-    const db = getDB();
-
-    // A. Lookup session in DB
-    const session = await db.collection('sessions').findOne({ sessionId });
-    if (!session) {
-      res.writeHead(302, { Location: '/login' });
-      return res.end();
-    }
-
-    // B. Fetch user details
-    const user = await db.collection('users').findOne(
-      { _id: new ObjectId(session.userId) },
-      { projection: { password: 0 } } // Exclude password hash
-    );
-
-    res.writeHead(200, { 'Content-Type': 'text/html' });
-    res.end(`
-      <h1>Dashboard</h1>
-      <p>Welcome, <strong>${user.name}</strong> (${user.email})</p>
-      <form action="/logout" method="POST">
-        <button type="submit">Logout</button>
-      </form>
-    `);
-  },
+  
 
   // 4. LOGOUT
   logout: async (req, res) => {
