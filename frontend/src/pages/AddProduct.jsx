@@ -24,7 +24,7 @@ export default function AddProduct() {
           <div>
             <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Add New Product</h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Submit product details to be saved on your native Node.js backend
+              Submit to save product details.
             </p>
           </div>
         </div>

@@ -104,6 +104,9 @@ function AppContent() {
         <footer className="border-t border-slate-200 dark:border-slate-800/80 bg-white/60 dark:bg-slate-950/40 py-6 text-center text-xs text-slate-500 dark:text-slate-550 transition-colors">
           <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
             <p>InvFlow Inventory Hub &copy; 2026</p>
+            <p className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-sm">
+              <span>  Your store, Your stock, Your control.</span>
+            </p>
           </div>
         </footer>
       </div>

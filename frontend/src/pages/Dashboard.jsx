@@ -128,7 +128,7 @@ export default function Dashboard() {
             Inventory Dashboard
           </h1>
           <p className="text-slate-600 dark:text-slate-400 text-sm mt-1 max-w-xl">
-            Real-time catalog analytics powered by your Native Node.js HTTP Backend.
+            Real‑time catalog analytics and tracking tool.
           </p>
         </div>
 
