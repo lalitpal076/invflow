@@ -107,6 +107,9 @@ function AppContent() {
             <p className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-sm">
               <span>  Your store, Your stock, Your control.</span>
             </p>
+            <p className="text-slate-500 dark:text-slate-400 text-sm">
+              Built by <a href="https://portfolio-lalitpal.vercel.app/" target='_blank' rel='noopener' className="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Lalit</a>
+            </p>
           </div>
         </footer>
       </div>
