@@ -1,8 +1,7 @@
 const userController = {
   // Directly access req.user
   getDashboard: async (req, res) => {
-    const user = req.user; // Middleware ne already attach kar diya hai!
-
+    const user = req.user; 
     res.writeHead(200, { 'Content-Type': 'text/html' });
     res.end(`
       <h1>Dashboard (Protected)</h1>

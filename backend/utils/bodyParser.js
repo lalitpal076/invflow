@@ -10,10 +10,8 @@ const parseBody=(req)=>{
                 if(rawChunks.length===0) return resolve({})
                     
                 try{
-                   // sare chunks ko Buffer.concat se ek sath merge kiya aur string me convert kiya
                     const completeBodyString=Buffer.concat(rawChunks).toString();
 
-                    //Json string ko js object me parse krna
                     if(contentType && contentType.includes("application/json")){
                         const parsedData=JSON.parse(completeBodyString);
                         resolve(parsedData);
@@ -27,7 +25,7 @@ const parseBody=(req)=>{
                     reject(new Error('Invalid JSON format'));
                 }
             })
-            // 3. Network ya Stream error aane par
+            // 3. Network or Stream error 
             req.on('error',(err)=>{
                 reject(err);
             })

@@ -17,7 +17,6 @@ const products={
     },
     update:async (userId,prodId,productData)=>{
         const db=getDB();
-        console.log("Updated Product: ",productData);
         productData.userId=new ObjectId(userId);
         productData.updatedAt=new Date();
         await db.collection('products').replaceOne({_id:new ObjectId(prodId)},productData);
@@ -25,7 +24,6 @@ const products={
     },
     modify:async (prodId,delta)=>{
         const db=getDB();
-        console.log("Updated delta: ",delta);
         const result=await db.collection('products').updateOne({_id:new ObjectId(prodId)},{$inc:{stock:delta}});
         return result;
     },

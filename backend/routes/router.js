@@ -5,7 +5,6 @@ const productsController=require('../controllers/productsController');
 
 async function handleRoutes(req, res) {
   const { method, url } = req;
-  console.log(req.headers.cookie);
 
   // Public Routes (Open to all)
   if (method === 'POST' && url === '/api/auth/signup') return authController.signup(req, res);
