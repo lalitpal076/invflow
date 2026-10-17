@@ -56,8 +56,6 @@ const authController = {
         'Set-Cookie': cookieHeader,
         'Content-Type': 'application/json'
       });
-
-      res.writeHead(201, { 'Content-Type':'application/json' });
       res.end(JSON.stringify({
         success: true,
         user: {
