@@ -6,13 +6,11 @@ const productsController={
         const product= await products.get(req.user._id);
         res.writeHead(200,{'Content-Type':'application/json'});
         res.end(JSON.stringify(product));
-
     },
     getCategories:async(req,res)=>{
         const result= await products.categories(req.user._id);
         res.writeHead(200,{'Content-Type':'application/json'});
         res.end(JSON.stringify(result));
-
     },
     getProductById:async(req,res)=>{
         const prodId=req.url.match(/^\/api\/products\/([0-9a-fA-F]+)$/);

@@ -21,25 +21,53 @@ const authController = {
       // Hash password with bcrypt
       const hashedPassword = await bcrypt.hash(password, 10);
 
-      await db.collection('users').insertOne({
+      const result =await db.collection('users').insertOne({
         name,
         email,
         password: hashedPassword,
         storeName,
         createdAt: new Date()
       });
+      
+      const newUserId=result.insertedId;
+     
+      // Session generation
+      const sessionId = crypto.randomBytes(32).toString('hex');
+      const ttlSeconds = 15 * 60; // 15 mins
+      const expiresAt = new Date(Date.now() + ttlSeconds * 1000);
+
+      await db.collection('sessions').insertOne({
+        sessionId,
+        userId: newUserId,
+        createdAt: new Date(),
+        expiresAt
+      });
+
+      // Cookie header 
+      const cookieHeader = cookie.serialize('sid', sessionId, {
+        httpOnly: true,
+        path: '/',
+        maxAge: ttlSeconds,
+        sameSite: 'None',
+        secure: true
+      });
+
+      res.writeHead(201, {
+        'Set-Cookie': cookieHeader,
+        'Content-Type': 'application/json'
+      });
 
       res.writeHead(201, { 'Content-Type':'application/json' });
-        res.end(JSON.stringify({
-        "success": true,
-        "user": {
-            "id": "user_id_123",
-            "name": "Lalit Kumar",
-            "email": "lalit@example.com",
-            "storeName": "Lalit's Super Store",
-            "createdAt": "2026-08-22T18:17:00.000Z"
+      res.end(JSON.stringify({
+        success: true,
+        user: {
+          id: newUserId,
+          name: name,
+          email: email,
+          storeName: storeName,
+          createdAt: new Date()
         }
-        }));
+      }));
     } catch (err) {
       if (err.code === 11000) {
         res.writeHead(409, { 'Content-Type': 'text/plain' });
@@ -133,3 +161,4 @@ const authController = {
 };
 
 module.exports = authController;
+

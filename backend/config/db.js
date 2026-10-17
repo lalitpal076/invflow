@@ -3,10 +3,9 @@ const {MongoClient}=require('mongodb');
 const MONGO_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017";
 const DB_NAME = "invflowDB";
 
+
 const client=new MongoClient(MONGO_URI);
 let _db=null;
-
-
 
 async function connectDB() {
     if(_db)return _db;
@@ -22,8 +21,6 @@ async function connectDB() {
         await _db.collection('sessions').createIndex({expiresAt:1},{expireAfterSeconds:0});
 
         await _db.collection('products').createIndex({userId:1});
-
-
         return _db;
 
     }catch(error){
@@ -36,5 +33,6 @@ function getDB(){
     if(!_db)throw new Error("Database not initialized!");
     return _db;
 }
+
 
 module.exports={connectDB,getDB};
