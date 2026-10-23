@@ -95,35 +95,6 @@ export default function Dashboard() {
       {/* Toast Notification */}
       <Toast toast={toast} onClose={() => setToast(null)} />
 
-      {/* Guest Mode Banner */}
-      {!user && (
-        <div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-amber-800 dark:text-amber-300 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <AlertTriangle className="w-5 h-5 shrink-0" />
-            <div>
-              <p className="font-semibold text-sm">Browsing as Guest</p>
-              <p className="text-xs text-slate-650 dark:text-slate-400 mt-0.5">
-                You are previewing the InvFlow app design. Register a store or Log In to add, update, and manage your inventory database.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-
-            <Link to="/login" className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold text-xs transition-all">
-              Log In
-            </Link>
-            <Link to="/register" className="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-350 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-semibold text-xs border border-slate-300 dark:border-slate-700 transition-all">
-              Sign Up
-            </Link>
-            <Link 
-              to="/login"
-              className="px-4 py-2 rounded-xl border border-dashed border-slate-400 text-slate-600 font-semibold text-xs hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">
-              Explore as Guest
-            </Link>
-          </div>
-        </div>
-      )}
-
       {/* Hero Welcome Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-gradient-to-r from-brand-50/70 via-indigo-50/40 to-slate-100/80 dark:from-brand-900/40 dark:via-slate-800/60 dark:to-slate-900/60 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-2xl backdrop-blur-xl transition-colors">
         <div>

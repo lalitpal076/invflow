@@ -127,7 +127,7 @@ const authController = {
             "name": user.name,
             "email": user.email,
             "storeName": user.storeName,
-            "createdAt": new Date()
+            "createdAt": user.createdAt
         }
         }));
   },
